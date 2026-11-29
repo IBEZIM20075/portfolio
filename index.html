@@ -3,190 +3,487 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ibezim Chukwuebuka Daniel — Front-End Developer & UI/UX Designer based in Abuja, Nigeria. Building responsive web experiences with HTML, CSS, JavaScript, and Firebase.">
+    <meta name="description" content="Ibezim Chukwuebuka Daniel — Front-End Developer & UI/UX Designer based in Abuja, Nigeria. Building modern web experiences.">
     <meta name="author" content="Ibezim Chukwuebuka Daniel">
     
-    <meta name="keywords" content="Front-End Developer, Web Developer Nigeria, UI/UX Designer, HTML CSS JavaScript, Firebase Developer, Abuja Developer">
-    <title>Ibezim Daniel | Front-End Developer & UI/UX Designer</title>
-    <link rel="icon" href="https://fav.farm/💻" />
+    <title>Ibezim Daniel | Front-End Developer</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://res.cloudinary.com/dxbipbdgr/image/upload/v1795911071/icon-192.jpg" />
+    
+    <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           MODERN DESIGN SYSTEM
+           ========================================= */
+        :root {
+            --bg-base: #050505;
+            --bg-surface: #111111;
+            --bg-card: #1A1A1A;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --accent: #10B981;
+            --accent-glow: rgba(16, 185, 129, 0.15);
+            --border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.04), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.04), transparent 25%);
+        }
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        nav a:hover { color: var(--text-main); }
+
+        .menu-btn { display: none; background: none; border: none; color: var(--text-main); font-size: 1.5rem; cursor: pointer; }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 5rem); /* Responsive font size */
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #a3a3a3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 900px;
+        }
+
+        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin-bottom: 2.5rem; }
+        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn { padding: 12px 28px; border-radius: 8px; font-weight: 500; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: var(--text-main); color: var(--bg-base); border: 1px solid var(--text-main); }
+        .btn-primary:hover { background: transparent; color: var(--text-main); }
+        .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--text-muted); background: rgba(255, 255, 255, 0.05); }
+
+        /* =========================================
+           BENTO BOX LAYOUT
+           ========================================= */
+        .section-title { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 2rem; letter-spacing: -1px; }
+        .bento-container { max-width: 1200px; margin: 0 auto; padding: 80px 5%; }
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+
+        .bento-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bento-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.2); }
+
+        /* Default sizes for Desktop */
+        .card-lg { grid-column: span 12; }
+        .card-md { grid-column: span 6; }
+        .card-sm { grid-column: span 4; }
+
+        .project-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        /* Makes the small cards look uniform */
+        .card-sm .project-img { height: 180px; }
+
+        .tag { display: inline-block; padding: 4px 12px; background: var(--accent-glow); color: var(--accent); border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; align-self: flex-start; }
+        .bento-card h2 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .bento-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1; /* Pushes button to bottom */ }
+
+        .btn-project { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; transition: color 0.3s ease; margin-top: auto; }
+        .btn-project:hover { color: var(--accent); }
+
+        /* =========================================
+           ABOUT & SKILLS
+           ========================================= */
+        .about-img-wrap { display: flex; align-items: center; gap: 2rem; }
+        
+        .about-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            padding: 4px;
+            background: var(--bg-base);
+            box-shadow: 0 0 20px var(--accent-glow);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            flex-shrink: 0; /* Prevents image from squishing on mobile */
+        }
+
+        .about-img:hover { transform: scale(1.05); }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1rem; margin-top: 2rem; }
+        .skill-item { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); padding: 1rem; border-radius: 12px; text-align: center; font-size: 0.9rem; font-weight: 500; transition: background 0.3s ease; }
+        .skill-item:hover { background: rgba(255, 255, 255, 0.08); }
+        .skill-item i { display: block; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+
+        /* =========================================
+           CONTACT & FOOTER
+           ========================================= */
+        .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+        .contact-links a { color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 1rem 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; transition: all 0.3s ease; }
+        .contact-links a:hover { color: var(--text-main); border-color: var(--accent); background: var(--accent-glow); }
+
+        footer { border-top: 1px solid var(--border); padding: 40px 5%; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* =========================================
+           LIGHTBOX (FULLSCREEN IMAGE) CSS
+           ========================================= */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox.show { display: flex; opacity: 1; }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(16, 185, 129, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            object-fit: contain;
+        }
+
+        .lightbox.show .lightbox-content { transform: scale(1); }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-lightbox:hover { color: var(--accent); }
+
+        /* =========================================
+           ANIMATIONS & RESPONSIVE
+           ========================================= */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Tablet Layout (Under 992px) */
+        @media (max-width: 992px) {
+            .card-md { grid-column: span 6; } /* Medium cards stay half width */
+            .card-sm { grid-column: span 6; } /* Small cards become half width */
+        }
+
+        /* Mobile Layout (Under 768px) */
+        @media (max-width: 768px) {
+            nav ul { 
+                display: none; /* Hidden by default on mobile */
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(5, 5, 5, 0.95);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                border-bottom: 1px solid var(--border);
+            }
+            .menu-btn { display: block; }
+            
+            /* Everything becomes full width on mobile */
+            .card-lg, .card-md, .card-sm { grid-column: span 12; }
+            
+            /* Fix the About section layout for mobile */
+            .about-img-wrap { 
+                flex-direction: column; 
+                text-align: center; 
+                gap: 1.5rem;
+            }
+
+            .contact-links { flex-direction: column; }
+            .contact-links a { width: 100%; justify-content: center; }
+            
+            /* Adjust image height slightly for mobile */
+            .project-img { height: 200px; }
+        }
+    </style>
 </head>
 <body>
 
     <!-- ===== NAVIGATION ===== -->
-    <header class="nav-bar">
-        <div class="logo">
-            <h1>Ibezim<span>.</span></h1>
-        </div>
+    <header>
+        <div class="logo">Ibezim<span>.</span></div>
         <nav>
             <ul>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="menu">
-                <button id="toggle" aria-label="Toggle menu">&#9776;</button>
-            </div>
         </nav>
+        <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
     </header>
-
-    <!-- ===== MOBILE MENU ===== -->
-    <div class="show" id="mobileMenu">
-        <ul>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </div>
 
     <!-- ===== HERO ===== -->
     <section class="hero">
-        <h1>Creating Digital Experiences That Matter</h1>
-        <p>I design and develop responsive, user-friendly websites that help businesses grow and succeed online.</p>
-        <div class="btn-side">
-            <a href="#projects" class="btn btn-primary">View My Work</a>
-            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        <div class="reveal">
+            <h1>Building digital products that drive business.</h1>
+            <p>I'm Ibezim Daniel, a Front-End Developer & UI/UX Designer based in Abuja, Nigeria. I turn complex problems into clean, accessible, and high-performing web experiences.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">View Selected Work <i class="fas fa-arrow-down"></i></a>
+                <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+            </div>
         </div>
     </section>
 
     <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="section case">
-        <h1>Projects</h1>
-        <p>A selection of real projects I've designed and built from scratch.</p>
+    <section id="projects" class="bento-container">
+        <h2 class="section-title reveal">Selected Work</h2>
+        
+        <div class="bento-grid">
+            
+            <!-- DeFinest Project -->
+            <article class="bento-card card-lg reveal">
+                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1795911071/icon-192.jpg" alt="DeFinest Dashboard" class="project-img" style="object-position: center;">
+                <span class="tag">Enterprise Web App / SaaS</span>
+                <h2>DeFinest Global Link</h2>
+                <p>Business management and insights platform for DeFinest Global Link Communication. Designed to handle product inventory, team performance tracking, and real-time sales analytics with a focus on data clarity.</p>
+                <a href="#" class="btn-project">View Case Study <i class="fas fa-arrow-right"></i></a>
+            </article>
 
-        <div class="project-grid">
-
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311455/qhoxx9dezaud2tqybx1s.png" loading="lazy" alt="Social Chat project preview">
+            <!-- Social Chat -->
+            <article class="bento-card card-md reveal">
+                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311455/qhoxx9dezaud2tqybx1s.png" alt="Social Chat" class="project-img">
                 <span class="tag">Web App / PWA</span>
                 <h2>Social Chat</h2>
-                <p>A social community platform where users can post, chat, and like. Built with HTML, CSS, JavaScript, and Firebase, following best UI/UX practices.</p>
-                <a href="https://social-chat-website.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
+                <p>A social community platform where users can post, chat, and like. Built with HTML, CSS, JavaScript, and Firebase.</p>
+                <a href="https://social-chat-website.vercel.app" target="_blank" class="btn-project">Visit Live Site <i class="fas fa-external-link-alt"></i></a>
             </article>
 
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311449/f86nyff995dqgodewa9f.png" loading="lazy" alt="Sports View project preview">
-                <span class="tag">Web App</span>
-                <h2>Sports View</h2>
-                <p>A live sports platform showing livescores and highlights. Uses the ESPN API to deliver real-time news and match updates.</p>
-                <a href="https://sports-view.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
-            </article>
-
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311440/qm5ykta7yqjbp9smcvmy.png" loading="lazy" alt="Instalink project preview">
-                <span class="tag">Web App</span>
-                <h2>Instalink</h2>
-                <p>A peer-to-peer messaging website where two people can connect and chat in real time. Built with HTML, CSS, and JavaScript.</p>
-                <a href="https://instalink-chat.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
-            </article>
-
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311445/jo4qxzame1nyl8kkjoqi.png" loading="lazy" alt="Astragen AI project preview">
+            <!-- Astragen AI -->
+            <article class="bento-card card-md reveal">
+                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311445/jo4qxzame1nyl8kkjoqi.png" alt="Astragen AI" class="project-img">
                 <span class="tag">AI / Web App</span>
                 <h2>Astragen AI</h2>
-                <p>An AI chat assistant for friendly conversations. Built with HTML, CSS, and JavaScript, integrated with the Google Gemini API.</p>
-                <a href="https://astragen-ai.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
+                <p>An AI chat assistant for friendly conversations. Integrated with the Google Gemini API for context-aware responses.</p>
+                <a href="https://astragen-ai.vercel.app" target="_blank" class="btn-project">Visit Live Site <i class="fas fa-external-link-alt"></i></a>
             </article>
 
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311792/jrg8vh19jbgy3tj4rssb.jpg" loading="lazy" alt="Quizzy project preview">
+            <!-- Sports View (Added Narration) -->
+            <article class="bento-card card-sm reveal">
+                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311449/f86nyff995dqgodewa9f.png" alt="Sports View" class="project-img">
+                <span class="tag">API Integration</span>
+                <h2>Sports View</h2>
+                <p>A live sports platform that displays real-time livescores, match updates, and highlights using the ESPN API.</p>
+                <a href="https://sports-view.vercel.app" target="_blank" class="btn-project">Live Demo <i class="fas fa-external-link-alt"></i></a>
+            </article>
+
+            <!-- Instalink (Added Narration) -->
+            <article class="bento-card card-sm reveal">
+                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311440/qm5ykta7yqjbp9smcvmy.png" alt="Instalink" class="project-img">
+                <span class="tag">Real-time Web</span>
+                <h2>Instalink</h2>
+                <p>A peer-to-peer messaging website where two users can connect instantly and chat in real-time via the browser.</p>
+                <a href="https://instalink-chat.vercel.app" target="_blank" class="btn-project">Live Demo <i class="fas fa-external-link-alt"></i></a>
+            </article>
+
+            <!-- Quizzy (Added Narration) -->
+            <article class="bento-card card-sm reveal">
+                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311792/jrg8vh19jbgy3tj4rssb.jpg" alt="Quizzy" class="project-img">
                 <span class="tag">Web App</span>
                 <h2>Quizzy</h2>
-                <p>An online quiz platform that supports both online and offline questions and answers, powered by the OpenTDB API.</p>
-                <a href="https://quizzy-website-gules.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
-            </article>
-
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767311460/rnqrlpleeskzhcvmq6nn.jpg" loading="lazy" alt="Space Explorer project preview">
-                <span class="tag">Web App</span>
-                <h2>Space Explorer</h2>
-                <p>An interactive space exploration website that brings NASA data to life. Built with HTML, CSS, JavaScript, and the NASA API.</p>
-                <a href="https://nasa-website-3ilgcom.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
-            </article>
-
-            <article class="box">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1767613866/vgq4dozf3vsw5a5jicd0.png" loading="lazy" alt="Dicsearch project preview">
-                <span class="tag">Web App</span>
-                <h2>Dicsearch</h2>
-                <p>A fast online dictionary tool for finding definitions, synonyms, and word meanings instantly, powered by the Dictionary API.</p>
-                <a href="https://dicsearch.vercel.app" target="_blank" rel="noopener" class="btn btn-project">View Project</a>
+                <p>An interactive online quiz platform supporting both online and offline questions, powered by the OpenTDB API.</p>
+                <a href="https://quizzy-website-gules.vercel.app" target="_blank" class="btn-project">Live Demo <i class="fas fa-external-link-alt"></i></a>
             </article>
 
         </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="section about-me">
-        <h1>About Me</h1>
-        <p>Get to know the person behind the work.</p>
-        <div class="about-flex">
-            <div class="about-img">
-                <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1791157262/sx0sk6gudhvnbnaa1nv2.jpg" alt="Ibezim Daniel" loading="lazy">
-            </div>
-            <div class="about-text">
-                <h2>Hi, I'm Ibezim Daniel</h2>
-                <p>I'm a front-end developer and UI/UX designer based in Abuja, Nigeria, currently studying Computer Science at Federal Polytechnic Nasarawa. I build responsive, accessible websites and web apps that solve real problems.</p>
-                <p>My approach combines clean design, logical thinking, and technical skill to deliver digital products that meet business goals and provide great user experiences. I've completed multiple real-world projects using HTML, CSS, JavaScript, Firebase, and third-party APIs.</p>
-                <p>I'm open to internships, junior developer roles, freelance projects, and remote opportunities worldwide.</p>
-            </div>
-        </div>
-    </section>
+    <!-- ===== ABOUT & SKILLS ===== -->
+    <section id="about" class="bento-container" style="padding-top: 20px;">
+        <div class="bento-grid">
+            <div class="bento-card card-lg reveal">
+                <div class="about-img-wrap">
+                    <!-- Added onclick to trigger the lightbox -->
+                    <img src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1791157262/sx0sk6gudhvnbnaa1nv2.jpg" alt="Ibezim Daniel" class="about-img" onclick="openLightbox()">
+                    <div>
+                        <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem;">Hi, I'm Ibezim Daniel.</h2>
+                        <p style="margin-bottom: 0;">I study Computer Science at Federal Polytechnic Nasarawa. I combine clean design, logical thinking, and technical skill to build digital products that meet business goals. Open to internships, junior roles, and freelance projects worldwide.</p>
+                    </div>
+                </div>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="section skills">
-        <h1>Skills</h1>
-        <p>Technologies and tools I work with.</p>
-        <div class="skills-grid">
-            <div class="skill-card"><i class="fab fa-html5"></i><h3>HTML5</h3></div>
-            <div class="skill-card"><i class="fab fa-css3-alt"></i><h3>CSS3</h3></div>
-            <div class="skill-card"><i class="fab fa-js"></i><h3>JavaScript</h3></div>
-            <div class="skill-card"><i class="fas fa-fire"></i><h3>Firebase</h3></div>
-            <div class="skill-card"><i class="fas fa-code"></i><h3>Front-End Dev</h3></div>
-            <div class="skill-card"><i class="fas fa-pencil-ruler"></i><h3>UI/UX Design</h3></div>
-            <div class="skill-card"><i class="fas fa-mobile-alt"></i><h3>Responsive Design</h3></div>
-            <div class="skill-card"><i class="fas fa-plug"></i><h3>REST APIs</h3></div>
+                <div class="skills-grid">
+                    <div class="skill-item"><i class="fab fa-html5"></i>HTML5</div>
+                    <div class="skill-item"><i class="fab fa-css3-alt"></i>CSS3</div>
+                    <div class="skill-item"><i class="fab fa-js"></i>JavaScript</div>
+                    <div class="skill-item"><i class="fas fa-fire"></i>Firebase</div>
+                    <div class="skill-item"><i class="fas fa-database"></i>REST APIs</div>
+                    <div class="skill-item"><i class="fas fa-pencil-ruler"></i>UI/UX</div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section contact">
-        <h1>Get In Touch</h1>
-        <p>Have a project in mind, or hiring? Let's talk.</p>
-        <div class="contact-place">
-            <p><i class="fas fa-envelope"></i> <a href="mailto:ibezimdaniel90@gmail.com">ibezimdaniel90@gmail.com</a></p>
-            <p><i class="fas fa-phone"></i> <a href="tel:+2348105894687">+234 810 589 4687</a></p>
-            <p><i class="fas fa-map-marker-alt"></i> Abuja, Nigeria</p>
-            <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/2348105894687" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+    <section id="contact" class="bento-container" style="padding-top: 20px;">
+        <h2 class="section-title reveal">Let's build something.</h2>
+        <div class="reveal">
+            <p style="color: var(--text-muted); max-width: 500px;">Currently available for freelance opportunities and open to full-time roles. Drop me a message and I'll get back to you within 24 hours.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:ibezimdaniel90@gmail.com"><i class="fas fa-envelope"></i> ibezimdaniel90@gmail.com</a>
+                <a href="https://wa.me/2348105894687" target="_blank"><i class="fab fa-whatsapp"></i> +234 810 589 4687</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Abuja, Nigeria</a>
+            </div>
         </div>
     </section>
 
     <!-- ===== FOOTER ===== -->
     <footer>
-        <div class="footer-hold">
-            <div class="eassy">
-                <h2>Ibezim Daniel</h2>
-                <p>Front-End Developer & UI/UX Designer creating digital experiences that help businesses grow online.</p>
-            </div>
-            <div class="links">
-                <h2>Quick Links</h2>
-                <ul>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="right">
-            <hr>
-            <p>© 2026 Ibezim Chukwuebuka Daniel. All rights reserved.</p>
-        </div>
+        <p>&copy; 2026 Ibezim Chukwuebuka Daniel. Built with pure code.</p>
     </footer>
 
-    <script src="index.js"></script>
+    <!-- ===== LIGHTBOX HTML ===== -->
+    <div id="imageLightbox" class="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="https://res.cloudinary.com/dxbipbdgr/image/upload/v1791157262/sx0sk6gudhvnbnaa1nv2.jpg" alt="Ibezim Daniel Full">
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.querySelector('nav ul');
+        menuBtn.addEventListener('click', () => {
+            // Using a class toggle for better CSS management
+            if(navMenu.style.display === 'flex') {
+                navMenu.style.display = 'none';
+            } else {
+                navMenu.style.display = 'flex';
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(window.innerWidth <= 768) {
+                    navMenu.style.display = 'none';
+                }
+            });
+        });
+
+        // Lightbox Functions
+        const lightbox = document.getElementById('imageLightbox');
+
+        function openLightbox() {
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close lightbox if user clicks anywhere outside the image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target !== document.getElementById('lightboxImg') && e.target !== document.querySelector('.close-lightbox')) {
+                closeLightbox();
+            }
+        });
+    </script>
 </body>
 </html>
